@@ -30,9 +30,7 @@ pub async fn execute(cmd: &DomainsCommands, client: &ApiClient) -> Result<()> {
     let base = client.base_url(PROD, SANDBOX);
     match cmd {
         DomainsCommands::Check { domain } => {
-            let resp = client
-                .get(&format!("{}/check/{}", base, domain))
-                .await?;
+            let resp = client.get(&format!("{}/check/{}", base, domain)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         DomainsCommands::List => {
@@ -40,9 +38,7 @@ pub async fn execute(cmd: &DomainsCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         DomainsCommands::Get { domain } => {
-            let resp = client
-                .get(&format!("{}/domain/{}", base, domain))
-                .await?;
+            let resp = client.get(&format!("{}/domain/{}", base, domain)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         DomainsCommands::Contacts => {

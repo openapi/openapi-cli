@@ -80,9 +80,7 @@ pub async fn execute(cmd: &MassiveRemCommands, client: &ApiClient) -> Result<()>
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         MassiveRemCommands::Quota { mailbox } => {
-            let resp = client
-                .get(&format!("{}/quota/{}", base, mailbox))
-                .await?;
+            let resp = client.get(&format!("{}/quota/{}", base, mailbox)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

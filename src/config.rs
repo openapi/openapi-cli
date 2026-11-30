@@ -1,4 +1,4 @@
-use anyhow::{bail, Result};
+use anyhow::{Result, bail};
 
 /// Config for service API commands (Bearer auth with OPENAPI_TOKEN).
 #[derive(Debug, Clone)]
@@ -40,9 +40,8 @@ impl OAuthConfig {
             .map_err(|_| anyhow::anyhow!("OPENAPI_USERNAME environment variable not set"))?;
 
         let key = if sandbox {
-            std::env::var("OPENAPI_SANDBOX_KEY").map_err(|_| {
-                anyhow::anyhow!("OPENAPI_SANDBOX_KEY environment variable not set")
-            })?
+            std::env::var("OPENAPI_SANDBOX_KEY")
+                .map_err(|_| anyhow::anyhow!("OPENAPI_SANDBOX_KEY environment variable not set"))?
         } else {
             std::env::var("OPENAPI_KEY")
                 .map_err(|_| anyhow::anyhow!("OPENAPI_KEY environment variable not set"))?

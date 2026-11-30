@@ -56,9 +56,7 @@ pub async fn execute(cmd: &CadastreCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CadastreCommands::VisuraCatastale => {
-            let resp = client
-                .get(&format!("{}/visura_catastale", base))
-                .await?;
+            let resp = client.get(&format!("{}/visura_catastale", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CadastreCommands::GetVisuraCatastale { id } => {
