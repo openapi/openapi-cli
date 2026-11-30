@@ -66,9 +66,7 @@ pub async fn execute(cmd: &RiskCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         RiskCommands::ReportPersona => {
-            let resp = client
-                .get(&format!("{}/IT-report-persona", base))
-                .await?;
+            let resp = client.get(&format!("{}/IT-report-persona", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         RiskCommands::GetReportPersona { id } => {
@@ -78,9 +76,7 @@ pub async fn execute(cmd: &RiskCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         RiskCommands::ReportAzienda => {
-            let resp = client
-                .get(&format!("{}/IT-report-azienda", base))
-                .await?;
+            let resp = client.get(&format!("{}/IT-report-azienda", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         RiskCommands::GetReportAzienda { id } => {

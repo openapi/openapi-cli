@@ -42,9 +42,7 @@ pub async fn execute(cmd: &SdiCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         SdiCommands::Get { uuid } => {
-            let resp = client
-                .get(&format!("{}/invoices/{}", base, uuid))
-                .await?;
+            let resp = client.get(&format!("{}/invoices/{}", base, uuid)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         SdiCommands::Download { uuid } => {
@@ -66,9 +64,7 @@ pub async fn execute(cmd: &SdiCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         SdiCommands::ApiConfigurations => {
-            let resp = client
-                .get(&format!("{}/api_configurations", base))
-                .await?;
+            let resp = client.get(&format!("{}/api_configurations", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

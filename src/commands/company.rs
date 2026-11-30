@@ -64,9 +64,7 @@ pub async fn execute(cmd: &CompanyCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Start { code } => {
-            let resp = client
-                .get(&format!("{}/IT-start/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/IT-start/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Advanced { code } => {
@@ -76,9 +74,7 @@ pub async fn execute(cmd: &CompanyCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Pec { code } => {
-            let resp = client
-                .get(&format!("{}/IT-pec/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/IT-pec/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Shareholders { code } => {
@@ -88,21 +84,15 @@ pub async fn execute(cmd: &CompanyCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Address { code } => {
-            let resp = client
-                .get(&format!("{}/IT-address/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/IT-address/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Sdicode { code } => {
-            let resp = client
-                .get(&format!("{}/IT-sdicode/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/IT-sdicode/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         CompanyCommands::Legalforms => {
-            let resp = client
-                .get(&format!("{}/IT-legalforms", base))
-                .await?;
+            let resp = client.get(&format!("{}/IT-legalforms", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

@@ -38,15 +38,11 @@ pub async fn execute(cmd: &AutomotiveCommands, client: &ApiClient) -> Result<()>
     let base = client.base_url(PROD, SANDBOX);
     match cmd {
         AutomotiveCommands::Car { plate } => {
-            let resp = client
-                .get(&format!("{}/IT-car/{}", base, plate))
-                .await?;
+            let resp = client.get(&format!("{}/IT-car/{}", base, plate)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         AutomotiveCommands::Bike { plate } => {
-            let resp = client
-                .get(&format!("{}/IT-bike/{}", base, plate))
-                .await?;
+            let resp = client.get(&format!("{}/IT-bike/{}", base, plate)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         AutomotiveCommands::Insurance { plate } => {
@@ -56,9 +52,7 @@ pub async fn execute(cmd: &AutomotiveCommands, client: &ApiClient) -> Result<()>
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         AutomotiveCommands::CheckId { id } => {
-            let resp = client
-                .get(&format!("{}/check_id/{}", base, id))
-                .await?;
+            let resp = client.get(&format!("{}/check_id/{}", base, id)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

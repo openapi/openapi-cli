@@ -40,9 +40,7 @@ pub async fn execute(cmd: &VisengineCommands, client: &ApiClient) -> Result<()> 
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         VisengineCommands::VisuraDetails { hash } => {
-            let resp = client
-                .get(&format!("{}/visure/{}", base, hash))
-                .await?;
+            let resp = client.get(&format!("{}/visure/{}", base, hash)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         VisengineCommands::Requests => {
@@ -54,9 +52,7 @@ pub async fn execute(cmd: &VisengineCommands, client: &ApiClient) -> Result<()> 
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         VisengineCommands::Document { id } => {
-            let resp = client
-                .get(&format!("{}/documento/{}", base, id))
-                .await?;
+            let resp = client.get(&format!("{}/documento/{}", base, id)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }
