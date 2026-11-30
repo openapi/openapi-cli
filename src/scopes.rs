@@ -157,14 +157,23 @@ pub fn group_scopes_by_service(scopes: &[String], sandbox: bool) -> String {
 
     for alias in &aliases {
         let scopes = &grouped[alias];
-        output.push_str(&format!("  {} ({} scope{})\n", alias, scopes.len(), if scopes.len() == 1 { "" } else { "s" }));
+        output.push_str(&format!(
+            "  {} ({} scope{})\n",
+            alias,
+            scopes.len(),
+            if scopes.len() == 1 { "" } else { "s" }
+        ));
         for s in scopes {
             output.push_str(&format!("    {}\n", s));
         }
     }
 
     if !unmatched.is_empty() {
-        output.push_str(&format!("  other ({} scope{})\n", unmatched.len(), if unmatched.len() == 1 { "" } else { "s" }));
+        output.push_str(&format!(
+            "  other ({} scope{})\n",
+            unmatched.len(),
+            if unmatched.len() == 1 { "" } else { "s" }
+        ));
         for s in &unmatched {
             output.push_str(&format!("    {}\n", s));
         }

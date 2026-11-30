@@ -1,6 +1,6 @@
 use anyhow::Result;
 use clap::Subcommand;
-use serde_json::{json, Map, Value};
+use serde_json::{Map, Value, json};
 
 use crate::client::OAuthV2Client;
 use crate::scopes;
@@ -260,7 +260,9 @@ pub async fn execute(cmd: &Oauthv2Commands, client: &OAuthV2Client) -> Result<()
                     body.insert("limits".to_string(), limits);
                 }
 
-                let resp = client.post(&format!("{}/tokens", base), &Value::Object(body)).await?;
+                let resp = client
+                    .post(&format!("{}/tokens", base), &Value::Object(body))
+                    .await?;
                 print_json(&resp)?;
             }
             Oauthv2TokenCommands::List { limit, skip } => {
@@ -336,7 +338,11 @@ pub async fn execute(cmd: &Oauthv2Commands, client: &OAuthV2Client) -> Result<()
             }
         },
         Oauthv2Commands::Errors { command } => match command {
-            Oauthv2ErrorCommands::List { scopes, limit, skip } => {
+            Oauthv2ErrorCommands::List {
+                scopes,
+                limit,
+                skip,
+            } => {
                 let mut params = pagination_params(*limit, *skip);
                 push_optional(&mut params, "scopes", scopes.clone());
                 let resp = client
@@ -362,7 +368,9 @@ pub async fn execute(cmd: &Oauthv2Commands, client: &OAuthV2Client) -> Result<()
             Oauthv2StatsCommands::Overview { date } => {
                 let mut params = Vec::new();
                 push_optional(&mut params, "date", date.clone());
-                let resp = client.get_query(&format!("{}/stats", base), &params).await?;
+                let resp = client
+                    .get_query(&format!("{}/stats", base), &params)
+                    .await?;
                 print_json(&resp)?;
             }
             Oauthv2StatsCommands::Apis { date } => {
@@ -391,7 +399,11 @@ pub async fn execute(cmd: &Oauthv2Commands, client: &OAuthV2Client) -> Result<()
             }
         },
         Oauthv2Commands::Subscriptions { command } => match command {
-            Oauthv2SubscriptionCommands::List { scopes, limit, skip } => {
+            Oauthv2SubscriptionCommands::List {
+                scopes,
+                limit,
+                skip,
+            } => {
                 let mut params = pagination_params(*limit, *skip);
                 push_optional(&mut params, "scopes", scopes.clone());
                 let resp = client
@@ -407,7 +419,11 @@ pub async fn execute(cmd: &Oauthv2Commands, client: &OAuthV2Client) -> Result<()
             }
         },
         Oauthv2Commands::Callbacks { command } => match command {
-            Oauthv2CallbackCommands::List { scopes, limit, skip } => {
+            Oauthv2CallbackCommands::List {
+                scopes,
+                limit,
+                skip,
+            } => {
                 let mut params = pagination_params(*limit, *skip);
                 push_optional(&mut params, "scopes", scopes.clone());
                 let resp = client

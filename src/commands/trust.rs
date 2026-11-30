@@ -51,37 +51,55 @@ pub async fn execute(cmd: &TrustCommands, client: &ApiClient) -> Result<()> {
     match cmd {
         TrustCommands::MobileStart { phone } => {
             let resp = client
-                .post(&format!("{}/mobile-start/{}", base, phone), &serde_json::json!({}))
+                .post(
+                    &format!("{}/mobile-start/{}", base, phone),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         TrustCommands::EmailStart { email } => {
             let resp = client
-                .post(&format!("{}/email-start/{}", base, email), &serde_json::json!({}))
+                .post(
+                    &format!("{}/email-start/{}", base, email),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         TrustCommands::MobileAdvanced { phone } => {
             let resp = client
-                .post(&format!("{}/mobile-advanced/{}", base, phone), &serde_json::json!({}))
+                .post(
+                    &format!("{}/mobile-advanced/{}", base, phone),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         TrustCommands::EmailAdvanced { email } => {
             let resp = client
-                .post(&format!("{}/email-advanced/{}", base, email), &serde_json::json!({}))
+                .post(
+                    &format!("{}/email-advanced/{}", base, email),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         TrustCommands::IpAdvanced { ip } => {
             let resp = client
-                .post(&format!("{}/ip-advanced/{}", base, ip), &serde_json::json!({}))
+                .post(
+                    &format!("{}/ip-advanced/{}", base, ip),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         TrustCommands::UrlAdvanced { url } => {
             let resp = client
-                .post(&format!("{}/url-advanced/{}", base, url), &serde_json::json!({}))
+                .post(
+                    &format!("{}/url-advanced/{}", base, url),
+                    &serde_json::json!({}),
+                )
                 .await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }

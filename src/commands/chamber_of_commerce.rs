@@ -38,9 +38,7 @@ pub async fn execute(cmd: &ChamberOfCommerceCommands, client: &ApiClient) -> Res
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         ChamberOfCommerceCommands::Get { code } => {
-            let resp = client
-                .get(&format!("{}/impresa/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/impresa/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         ChamberOfCommerceCommands::OrdinariaImpresaIndividuale => {
@@ -56,9 +54,7 @@ pub async fn execute(cmd: &ChamberOfCommerceCommands, client: &ApiClient) -> Res
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         ChamberOfCommerceCommands::SociAttivi => {
-            let resp = client
-                .get(&format!("{}/soci-attivi", base))
-                .await?;
+            let resp = client.get(&format!("{}/soci-attivi", base)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

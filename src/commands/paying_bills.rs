@@ -36,9 +36,7 @@ pub async fn execute(cmd: &PayingBillsCommands, client: &ApiClient) -> Result<()
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         PayingBillsCommands::Receipt { id } => {
-            let resp = client
-                .get(&format!("{}/pay/{}/ricevuta", base, id))
-                .await?;
+            let resp = client.get(&format!("{}/pay/{}/ricevuta", base, id)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

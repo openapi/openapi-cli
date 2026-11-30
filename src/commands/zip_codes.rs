@@ -66,9 +66,7 @@ pub async fn execute(cmd: &ZipCodesCommands, client: &ApiClient) -> Result<()> {
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
         ZipCodesCommands::Province { code } => {
-            let resp = client
-                .get(&format!("{}/province/{}", base, code))
-                .await?;
+            let resp = client.get(&format!("{}/province/{}", base, code)).await?;
             println!("{}", serde_json::to_string_pretty(&resp)?);
         }
     }

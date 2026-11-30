@@ -30,7 +30,9 @@ pub enum TokenCommands {
 pub async fn execute(cmd: &TokenCommands, client: &OAuthClient) -> Result<()> {
     let base = client.base_url();
     match cmd {
-        TokenCommands::Create { scopes: scopes_input } => {
+        TokenCommands::Create {
+            scopes: scopes_input,
+        } => {
             // Fetch all available scopes to expand aliases
             let all_scopes = fetch_all_scopes(client).await?;
             let expanded = scopes::expand_aliases(scopes_input, &all_scopes, client.sandbox);

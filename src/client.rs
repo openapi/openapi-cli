@@ -1,5 +1,5 @@
 use anyhow::Result;
-use reqwest::header::{HeaderMap, HeaderValue, AUTHORIZATION, CONTENT_TYPE};
+use reqwest::header::{AUTHORIZATION, CONTENT_TYPE, HeaderMap, HeaderValue};
 use serde_json::Value;
 
 use crate::config::{Config, OAuthConfig};
@@ -53,7 +53,6 @@ impl ApiClient {
         }
         Ok(body)
     }
-
 }
 
 /// HTTP client for the OAuth management API (Basic auth).
