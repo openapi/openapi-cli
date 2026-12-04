@@ -4,6 +4,7 @@ version = "0.1.1"
 license = "MIT"
 authors = ["Francesco Bianco (@francescobianco)", "Openapi® <hello@openapi.com>"]
 edition = "2024"
+rust-version = "1.85"
 description = "CLI client for Openapi.com APIs"
 readme = "docs/crates-io.md"
 repository = "https://github.com/openapi/openapi-cli"
