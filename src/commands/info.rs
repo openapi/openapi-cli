@@ -81,25 +81,24 @@ pub async fn execute() -> Result<()> {
             Err(e) => {
                 println!("  Unable to retrieve ({})", e);
             }
-        }        
+        }
     }
 
-    if oauth_sandbox_ready
-        && has_sandbox_token {
-            println!();
-            println!("Sandbox token scopes:");
-            match fetch_token_scopes_via_oauth(true, sandbox_token.as_ref().unwrap()).await {
-                Ok(token_scopes) if token_scopes.is_empty() => {
-                    println!("  (no scopes)");
-                }
-                Ok(token_scopes) => {
-                    print!("{}", scopes::group_scopes_by_service(&token_scopes, true));
-                }
-                Err(e) => {
-                    println!("  Unable to retrieve ({})", e);
-                }
+    if oauth_sandbox_ready && has_sandbox_token {
+        println!();
+        println!("Sandbox token scopes:");
+        match fetch_token_scopes_via_oauth(true, sandbox_token.as_ref().unwrap()).await {
+            Ok(token_scopes) if token_scopes.is_empty() => {
+                println!("  (no scopes)");
+            }
+            Ok(token_scopes) => {
+                print!("{}", scopes::group_scopes_by_service(&token_scopes, true));
+            }
+            Err(e) => {
+                println!("  Unable to retrieve ({})", e);
             }
         }
+    }
 
     Ok(())
 }
