@@ -2,6 +2,7 @@ mod cli;
 mod client;
 mod commands;
 mod config;
+mod country;
 mod scopes;
 
 use anyhow::Result;
@@ -79,7 +80,9 @@ async fn main() -> Result<()> {
         }
         Commands::Visengine { command } => commands::visengine::execute(command, &client).await,
         Commands::ZipCodes { command } => commands::zip_codes::execute(command, &client).await,
-        Commands::Company { command } => commands::company::execute(command, &client).await,
+        Commands::Company { country, command } => {
+            commands::company::execute(command, country.country, &client).await
+        }
         Commands::ChamberOfCommerce { command } => {
             commands::chamber_of_commerce::execute(command, &client).await
         }

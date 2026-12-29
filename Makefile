@@ -15,7 +15,7 @@
 #   ═══════════════════════════════════════════════════════════════════════   #
 #                                                                             #
 #   Project:        repokit                                                   #
-#   Version:        0.1.1                                                     #
+#   Version:        0.2.0                                                     #
 #   Author:         Francesco Bianco (@francescobianco)                       #
 #   Copyright:      (c) 2025 Openapi®. All rights reserved.                   #
 #   License:        MIT                                                       #

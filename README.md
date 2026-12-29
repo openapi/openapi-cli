@@ -125,6 +125,31 @@ openapi -S smsv2 send --to "+391234567890" --message "Test"
 openapi -S oauth list
 ```
 
+## Countries
+
+Openapi® services cover more than Italy: many endpoints exist per country (`IT-start`, `DE-start`, `FR-start`…), plus EU-wide (`EU-`) and worldwide (`WW-`) ones. Country-aware commands take a `--country` option with an ISO 3166-1 alpha-2 code, case-insensitive, or `EU` / `WW`. It defaults to `IT`, so existing scripts keep working:
+
+```bash
+openapi company start --code 12485671007                     # Italy (default)
+openapi company start --country DE --code DE811115368        # Germany
+openapi company --country de start --code DE811115368        # same: the option can go before the subcommand
+```
+
+`UK` is accepted as an alias for `GB`, and the CLI picks the prefix each service expects (`GB-start` for company data, `UK-car` for vehicles). A country a command doesn't support yet fails before any request is sent:
+
+```text
+$ openapi company pec --country DE --code DE811115368
+Error: `company pec` is not available for DE (supported: IT)
+More countries are on the way: https://github.com/openapi/openapi-cli/issues/15
+```
+
+| Command | Countries |
+|---|---|
+| `company start` | IT, DE |
+| other commands | IT |
+
+The European rollout is tracked in [#15](https://github.com/openapi/openapi-cli/issues/15): most countries are small, self-contained issues, perfect for a first contribution. To wire a new country, add it to the command's `countries()` list (see `src/commands/company.rs`) and to the table above.
+
 ## Token management
 
 ```bash
