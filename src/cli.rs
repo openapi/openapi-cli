@@ -1,6 +1,7 @@
 use clap::{Parser, Subcommand};
 
 use crate::commands::*;
+use crate::country::CountryArg;
 
 #[derive(Debug, Parser)]
 #[command(
@@ -176,6 +177,8 @@ pub enum Commands {
 
     /// Company data and information
     Company {
+        #[command(flatten)]
+        country: CountryArg,
         #[command(subcommand)]
         command: company::CompanyCommands,
     },
