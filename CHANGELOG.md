@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Added a shared country layer: `--country` (ISO 3166-1 alpha-2, `EU` or `WW`, default `IT`) selects the country-specific endpoint of a service. `company start` now supports Germany (`--country DE`); unsupported countries fail before any request is sent ([#16](https://github.com/openapi/openapi-cli/issues/16)).
 - Added `oauthv2` as a separate command for the new OAuth v2 API on `oauth.openapi.com`, alongside the existing `oauth` command on `oauth.openapi.it`.
 
 ---
