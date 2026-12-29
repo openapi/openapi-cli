@@ -68,38 +68,34 @@ pub async fn execute() -> Result<()> {
     }
 
     // Show token scopes using OAuth Basic auth
-    if oauth_ready {
-        if has_token {
-            println!();
-            println!("Production token scopes:");
-            match fetch_token_scopes_via_oauth(false, token.as_ref().unwrap()).await {
-                Ok(token_scopes) if token_scopes.is_empty() => {
-                    println!("  (no scopes)");
-                }
-                Ok(token_scopes) => {
-                    print!("{}", scopes::group_scopes_by_service(&token_scopes, false));
-                }
-                Err(e) => {
-                    println!("  Unable to retrieve ({})", e);
-                }
+    if oauth_ready && has_token {
+        println!();
+        println!("Production token scopes:");
+        match fetch_token_scopes_via_oauth(false, token.as_ref().unwrap()).await {
+            Ok(token_scopes) if token_scopes.is_empty() => {
+                println!("  (no scopes)");
+            }
+            Ok(token_scopes) => {
+                print!("{}", scopes::group_scopes_by_service(&token_scopes, false));
+            }
+            Err(e) => {
+                println!("  Unable to retrieve ({})", e);
             }
         }
     }
 
-    if oauth_sandbox_ready {
-        if has_sandbox_token {
-            println!();
-            println!("Sandbox token scopes:");
-            match fetch_token_scopes_via_oauth(true, sandbox_token.as_ref().unwrap()).await {
-                Ok(token_scopes) if token_scopes.is_empty() => {
-                    println!("  (no scopes)");
-                }
-                Ok(token_scopes) => {
-                    print!("{}", scopes::group_scopes_by_service(&token_scopes, true));
-                }
-                Err(e) => {
-                    println!("  Unable to retrieve ({})", e);
-                }
+    if oauth_sandbox_ready && has_sandbox_token {
+        println!();
+        println!("Sandbox token scopes:");
+        match fetch_token_scopes_via_oauth(true, sandbox_token.as_ref().unwrap()).await {
+            Ok(token_scopes) if token_scopes.is_empty() => {
+                println!("  (no scopes)");
+            }
+            Ok(token_scopes) => {
+                print!("{}", scopes::group_scopes_by_service(&token_scopes, true));
+            }
+            Err(e) => {
+                println!("  Unable to retrieve ({})", e);
             }
         }
     }
