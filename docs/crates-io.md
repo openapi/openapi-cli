@@ -107,6 +107,18 @@ openapi -S oauth list
 ```
 
 
+## Countries
+
+Country-aware commands take `--country` with an ISO 3166-1 alpha-2 code, or `EU` / `WW`. It defaults to `IT`:
+
+```bash
+openapi company start --code 12485671007                  # Italy (default)
+openapi company start --country DE --code DE811115368     # Germany
+```
+
+A country a command doesn't support yet fails before any request is sent. More countries are on the way: see the [European roadmap](https://github.com/openapi/openapi-cli/issues/15).
+
+
 ## Token Management
 
 ```bash
