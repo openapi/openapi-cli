@@ -1,6 +1,6 @@
 [package]
 name = "openapi-cli-rs"
-version = "0.1.1"
+version = "0.2.0"
 license = "MIT"
 authors = ["Francesco Bianco (@francescobianco)", "Openapi® <hello@openapi.com>"]
 edition = "2024"
